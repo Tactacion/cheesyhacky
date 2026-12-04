@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: the simulator pages in the browser send scans and clicks to one FastAPI app and get STL meshes and results back. The app starts segmentation, which writes STL files, runs the FDM solver and calls an LLM client that talks to the Moonshot API. The EMR pages only read mock patient records in the browser.">
+  <title>Synovia overview</title>
+  <desc>Left: a NIfTI scan, the simulator pages, the EMR pages and the mock patient file inside the browser. Middle: the FastAPI app with segmentation, the STL mesh folder, the FDM solver and the LLM client. Right: TotalSegmentator and the Moonshot API as external services.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="479" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the browser app -->
+  <rect x="20" y="112" width="220" height="304" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="36" y="134" font-size="12" fill="#898781">browser: frontend/</text>
+
+  <!-- group panel: the backend process -->
+  <rect x="320" y="20" width="372" height="396" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="336" y="42" font-size="12" fill="#898781">server: ml-backend/, FastAPI on port 8001</text>
+
+  <!-- neutral box: input -->
+  <rect x="36" y="28" width="188" height="60" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="130" y="54" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">NIfTI scan</text>
+  <text x="130" y="73" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">.nii / .nii.gz</text>
+
+  <!-- browser boxes -->
+  <rect x="36" y="152" width="188" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="130" y="178" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Simulator pages</text>
+  <text x="130" y="197" text-anchor="middle" font-size="12" fill="#52514e">3 routes, one STL viewer</text>
+
+  <rect x="36" y="244" width="188" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="130" y="270" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">EMR pages</text>
+  <text x="130" y="289" text-anchor="middle" font-size="12" fill="#52514e">3 routes, browser only</text>
+
+  <rect x="36" y="336" width="188" height="60" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="130" y="362" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Mock patients</text>
+  <text x="130" y="381" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">mockPatients.ts</text>
+
+  <!-- backend boxes -->
+  <rect x="336" y="60" width="124" height="336" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="398" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">FastAPI app</text>
+  <text x="398" y="243" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">main.py</text>
+
+  <rect x="524" y="60" width="152" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="600" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Segmentation</text>
+  <text x="600" y="105" text-anchor="middle" font-size="12" fill="#52514e">2 service modules</text>
+
+  <rect x="524" y="152" width="152" height="60" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="600" y="178" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">STL meshes</text>
+  <text x="600" y="197" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">synovia/stl/</text>
+
+  <rect x="524" y="244" width="152" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="600" y="270" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">FDM solver</text>
+  <text x="600" y="289" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">fdm_solver.py</text>
+
+  <rect x="524" y="336" width="152" height="60" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="600" y="362" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">LLM client</text>
+  <text x="600" y="381" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">gemini_service.py</text>
+
+  <!-- external boxes -->
+  <rect x="748" y="60" width="156" height="60" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="826" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">TotalSegmentator</text>
+  <text x="826" y="105" text-anchor="middle" font-size="12" fill="#52514e">Python package</text>
+
+  <rect x="748" y="336" width="156" height="60" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="826" y="362" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Moonshot API</text>
+  <text x="826" y="381" text-anchor="middle" font-size="12" fill="#52514e">Kimi K2 model</text>
+
+  <!-- scan into the browser -->
+  <line x1="176" y1="88" x2="176" y2="152" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="186" y="106" font-size="12" fill="#52514e">upload</text>
+
+  <!-- browser and API: request and response -->
+  <line x1="224" y1="171" x2="336" y2="171" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="280" y="161" text-anchor="middle" font-size="12" fill="#52514e">scan, click</text>
+  <line x1="336" y1="193" x2="224" y2="193" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="280" y="210" text-anchor="middle" font-size="12" fill="#52514e">STL, results</text>
+
+  <!-- mock patients feed the EMR pages -->
+  <line x1="130" y1="336" x2="130" y2="304" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="140" y="325" font-size="12" fill="#52514e">records</text>
+
+  <!-- API to its modules -->
+  <line x1="460" y1="90" x2="524" y2="90" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="492" y="80" text-anchor="middle" font-size="12" fill="#52514e">starts</text>
+
+  <line x1="600" y1="120" x2="600" y2="152" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="610" y="140" font-size="12" fill="#52514e">writes</text>
+
+  <line x1="524" y1="182" x2="460" y2="182" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="492" y="172" text-anchor="middle" font-size="12" fill="#52514e">files</text>
+
+  <line x1="460" y1="274" x2="524" y2="274" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="492" y="264" text-anchor="middle" font-size="12" fill="#52514e">runs</text>
+
+  <line x1="460" y1="366" x2="524" y2="366" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="492" y="356" text-anchor="middle" font-size="12" fill="#52514e">calls</text>
+
+  <!-- segmentation and TotalSegmentator -->
+  <line x1="676" y1="79" x2="748" y2="79" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="720" y="69" text-anchor="middle" font-size="12" fill="#52514e">scan</text>
+  <line x1="748" y1="101" x2="676" y2="101" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="720" y="118" text-anchor="middle" font-size="12" fill="#52514e">masks</text>
+
+  <!-- LLM client and the Moonshot API -->
+  <line x1="676" y1="355" x2="748" y2="355" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="720" y="345" text-anchor="middle" font-size="12" fill="#52514e">prompt</text>
+  <line x1="748" y1="377" x2="676" y2="377" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="720" y="394" text-anchor="middle" font-size="12" fill="#52514e">JSON</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="36" y="440" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="452" font-size="12" fill="#52514e">core logic</text>
+  <rect x="142" y="440" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="164" y="452" font-size="12" fill="#52514e">state</text>
+  <rect x="220" y="440" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="242" y="452" font-size="12" fill="#52514e">external service</text>
+</svg>
