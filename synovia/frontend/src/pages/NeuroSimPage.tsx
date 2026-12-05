@@ -47,63 +47,23 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 // ─── Uncertainty Card ─────────────────────────────────────────────────────────
 function UncertaintyCard({ u }: { u: UncertaintyBounds }) {
-  const riskColor = u.hallucination_risk_pct > 60 ? '#FDA4AF' : u.hallucination_risk_pct > 35 ? '#FCD34D' : '#5EEAD4';
-  const confColor = u.confidence_pct > 70 ? '#5EEAD4' : u.confidence_pct > 45 ? '#FCD34D' : '#FDA4AF';
-  const locked = u.confidence_pct < 40;
-
+  const sample = u.sample_summary;
+  const locked = u.confidence_pct < 40; // existing demo interaction rule only
   return (
     <div style={{ padding: '14px 16px' }}>
-      <SLabel>Epistemic Uncertainty</SLabel>
-
-      {/* Confidence gauge */}
-      <div style={{ marginBottom: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
-          <span style={{ fontSize: 11, color: 'var(--text-dim)' }}>AI Confidence</span>
-          <span style={{ fontSize: 22, fontWeight: 700, color: confColor, letterSpacing: '-0.03em' }}>
-            {u.confidence_pct.toFixed(0)}%
-          </span>
+      <SLabel>Simulated stress sensitivity</SLabel>
+      <p style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+        Research demonstration only. These are mean-anchored analytic samples, not repeated FDM solves, a confidence interval, or a clinical risk estimate.
+      </p>
+      {sample ? (
+        <div style={{ fontFamily: 'monospace', fontSize: 11, lineHeight: 1.8 }}>
+          <div>5th–95th percentiles (central 90%): [{sample.p05_kpa.toFixed(3)}, {sample.p95_kpa.toFixed(3)}] kPa</div>
+          <div>Sample mean: {sample.mean_kpa.toFixed(3)} kPa</div>
+          <div>Sample SD: {sample.std_kpa.toFixed(3)} kPa</div>
+          <div>Deviation ≥ {sample.deviation_threshold_kpa.toFixed(3)} kPa: {sample.outside_threshold_count}/{sample.n_samples} samples</div>
         </div>
-        <div style={{ height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 100, overflow: 'hidden' }}>
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: `${u.confidence_pct}%` }}
-            transition={{ duration: 0.8, ease: [0.16,1,0.3,1] }}
-            style={{ height: '100%', borderRadius: 100, background: `linear-gradient(90deg, ${confColor}88, ${confColor})` }}
-          />
-        </div>
-      </div>
-
-      {/* Hallucination risk */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <span style={{ fontSize: 11, color: 'var(--text-dim)' }}>Hallucination Risk Bound</span>
-        <span style={{ fontSize: 14, fontWeight: 600, color: riskColor }}>{u.hallucination_risk_pct.toFixed(1)}%</span>
-      </div>
-
-      {/* CI */}
-      <div style={{ padding: '8px 10px', background: 'rgba(255,255,255,0.03)', borderRadius: 10, marginBottom: 10, fontFamily: 'monospace', fontSize: 11 }}>
-        <div style={{ color: 'var(--text-dim)', marginBottom: 4 }}>95% Confidence Interval</div>
-        <div style={{ color: 'var(--text-primary)' }}>
-          [{u.ci_95_low.toFixed(3)}, {u.ci_95_high.toFixed(3)}] kPa
-        </div>
-        <div style={{ color: 'var(--text-dim)', marginTop: 4, fontSize: 10 }}>μ = {u.mu_kpa.toFixed(3)}, σ = {u.sigma_kpa.toFixed(3)}</div>
-      </div>
-
-      {/* Chebyshev formula */}
-      <div style={{ padding: '8px 10px', background: 'rgba(129,140,248,0.06)', borderRadius: 10, border: '1px solid rgba(129,140,248,0.15)' }}>
-        <div style={{ fontSize: 10, color: 'var(--blue)', marginBottom: 3, fontWeight: 500 }}>Chebyshev Bound</div>
-        <div style={{ fontFamily: 'monospace', fontSize: 10, color: 'var(--text-muted)', lineHeight: 1.6 }}>{u.formula}</div>
-      </div>
-
-      {/* Lock warning */}
-      {locked && (
-        <motion.div
-          initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-          style={{ marginTop: 10, padding: '8px 10px', background: 'rgba(253,164,175,0.08)', border: '1px solid rgba(253,164,175,0.25)', borderRadius: 10 }}
-        >
-          <div style={{ fontSize: 11, color: '#FDA4AF', fontWeight: 600, marginBottom: 2 }}>⚠ Scalpel Locked</div>
-          <div style={{ fontSize: 10, color: 'var(--text-muted)' }}>Epistemic uncertainty exceeds safe threshold. Human override required.</div>
-        </motion.div>
-      )}
+      ) : <p style={{ fontSize: 11 }}>Descriptive sample summary unavailable on this server.</p>}
+      {locked && <p style={{ fontSize: 11, color: '#FDA4AF' }}>Demo interaction locked by a legacy heuristic, not a validated safety threshold.</p>}
     </div>
   );
 }
@@ -408,9 +368,7 @@ export function NeuroSimPage() {
                   <div style={{ fontSize: 12, color: 'var(--teal)', fontWeight: 500 }}>{selectedStructure.name}</div>
                   {uncertainty && (
                     <div style={{ marginTop: 6, display: 'flex', gap: 4 }}>
-                      <span className={`chip ${uncertainty.confidence_pct > 70 ? 'chip-teal' : uncertainty.confidence_pct > 45 ? 'chip-amber' : 'chip-peach'}`} style={{ padding: '1px 7px', fontSize: 9 }}>
-                        {uncertainty.confidence_pct.toFixed(0)}% conf
-                      </span>
+                      <span className="chip chip-white" style={{ padding: '1px 7px', fontSize: 9 }}>Unvalidated demo</span>
                       {locked && <span className="chip chip-peach" style={{ padding: '1px 7px', fontSize: 9 }}>🔒 locked</span>}
                     </div>
                   )}
@@ -627,7 +585,7 @@ export function NeuroSimPage() {
                         </motion.div>
                       ) : (
                         <motion.div key="unc-s" layout transition={spring} className="card" style={{ padding: '14px 16px', marginBottom: 10 }}>
-                          <SLabel>Epistemic Uncertainty</SLabel>
+                          <SLabel>Simulated stress sensitivity</SLabel>
                           {[50,80,60,40,70].map((w,i) => <Skel key={i} w={`${w}%`} h={i===0?32:14} />)}
                         </motion.div>
                       )}

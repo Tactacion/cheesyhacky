@@ -467,13 +467,12 @@ function ClinicalResultsPanel({
           </div>
           {uncertaintyBounds && (
             <div style={{ marginTop: 8 }}>
-              <div className="progress-track">
-                <div className="progress-fill" style={{ width: `${Math.min(100, uncertaintyBounds.confidence_pct)}%` }} />
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
-                <span className="data-label">Confidence</span>
-                <span className="data-label" style={{ color: 'var(--acid)' }}>{uncertaintyBounds.confidence_pct.toFixed(0)}%</span>
-              </div>
+              <span className="data-label">Simulated stress sensitivity (not clinical confidence)</span>
+              {uncertaintyBounds.sample_summary && (
+                <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                  5th–95th percentiles: {uncertaintyBounds.sample_summary.p05_kpa.toFixed(3)}–{uncertaintyBounds.sample_summary.p95_kpa.toFixed(3)} kPa ({uncertaintyBounds.sample_summary.n_samples} toy samples)
+                </div>
+              )}
             </div>
           )}
         </div>
