@@ -121,7 +121,22 @@ export interface FEAParams {
   reason: string;
 }
 
+export interface DemoSampleSummary {
+  method: 'mean_anchored_analytic_demo';
+  clinical_validation: false;
+  n_samples: number;
+  p05_kpa: number;
+  p95_kpa: number;
+  mean_kpa: number;
+  std_kpa: number;
+  deviation_threshold_kpa: number;
+  outside_threshold_count: number;
+  outside_threshold_fraction: number;
+}
+
 export interface UncertaintyBounds {
+  sample_summary?: DemoSampleSummary; // absent on older demo servers
+  /** Legacy display fields are not calibrated clinical quantities. */
   mu_kpa: number;
   sigma_kpa: number;
   ci_95_low: number;

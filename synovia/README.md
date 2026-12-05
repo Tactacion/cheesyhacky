@@ -1,8 +1,18 @@
 # Synovia — AI Brain Surgery Simulation
 
-Synovia converts MRI brain scans into interactive 3D models for neurosurgical planning. Surgeons can select any brain structure, run a simulated resection, and get AI-generated risk assessments — all before touching a patient.
+Synovia is an experimental research demonstration that visualizes MRI-derived structures and simulated resection scenarios. Its stress and AI outputs are illustrative, not validated surgical assessments.
 
 Built at **HackPrinceton 2025**.
+
+> **Research demonstration only — not for diagnosis, treatment, surgical planning or patient prognosis.** No clinical calibration or validation has been established. Use synthetic or appropriately authorized demo data.
+
+### Interpreting stress sensitivity
+
+The fixed-seed analytic approximation perturbs E, nu and radius and rescales the sample mean to the supplied baseline stress. It does not rerun the FDM solver, and the centroid is fixed. The `sample_summary` object describes the generated sample distribution (mean, population SD, 5th/95th percentiles, and the count/fraction of samples deviating from their mean by at least the stated threshold). The percentile range spans the central 90% of the empirical distribution, not a 95% confidence interval. The threshold fraction is not a probability of surgical harm or model error.
+
+The legacy `ci_95_*`, `confidence_pct`, `hallucination_risk_pct` and Chebyshev fields are retained for API compatibility; their names do not represent valid clinical quantities. The old interaction lock is a demo heuristic, not a safety interlock. The recovery chart is synthetic and cannot predict outcomes. `noise_sigma` remains unused in this change. The original simulation assumptions and legacy numeric outputs are otherwise unchanged.
+
+Run the focused statistical-contract tests with `cd ml-backend && python -m unittest discover -s tests -p test_demo_sample_summary.py`. Only NumPy is required.
 
 ---
 

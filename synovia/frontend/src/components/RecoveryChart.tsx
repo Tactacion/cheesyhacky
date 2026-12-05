@@ -3,7 +3,7 @@ import type { RecoveryPoint } from '../types';
 
 interface Props {
   data: RecoveryPoint[];
-  structureName: string;
+  structureName?: string;
 }
 
 type Metric = 'function_pct' | 'stress_kpa' | 'plasticity_pct';
@@ -49,9 +49,9 @@ export function RecoveryChart({ data, structureName }: Props) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
         <div>
           <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--text-dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            4D Recovery Trajectory
+            Illustrative recovery curve
           </div>
-          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{structureName} · 12-month model</div>
+          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{structureName || "Demo"} · synthetic model, not a prognosis</div>
         </div>
         {hovPt && (
           <div style={{ textAlign: 'right' }}>

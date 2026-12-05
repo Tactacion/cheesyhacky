@@ -1,14 +1,35 @@
 """
-Epistemic Uncertainty Engine
-============================
-Applies Monte Carlo perturbation to FDM displacement fields and computes
-Chebyshev-bounded confidence intervals on the stress predictions.
-
-Not fake — this runs real statistical math on real solver output.
+Descriptive sensitivity metrics for the research demonstration.
+This is a fixed-seed analytic approximation anchored to a supplied stress value.
+It does not rerun FDM, estimate model error, or establish clinical confidence.
 """
 
 import numpy as np
 from typing import Tuple
+
+
+def summarize_demo_samples(stresses: np.ndarray, epsilon_kpa: float) -> dict:
+    """Describe the finite, mean-anchored toy sample distribution, not patient outcomes."""
+    samples = np.asarray(stresses, dtype=float)
+    if samples.ndim != 1 or samples.size == 0 or not np.isfinite(samples).all():
+        raise ValueError("Expected a nonempty one-dimensional array of finite samples")
+    if not np.isfinite(epsilon_kpa) or epsilon_kpa <= 0:
+        raise ValueError("Expected a finite positive deviation threshold")
+    mean = float(samples.mean())
+    p5, p95 = np.percentile(samples, [5, 95])
+    outside = int(np.count_nonzero(np.abs(samples - mean) >= epsilon_kpa))
+    return {
+        "method": "mean_anchored_analytic_demo",
+        "clinical_validation": False,
+        "n_samples": int(samples.size),
+        "p05_kpa": float(p5),
+        "p95_kpa": float(p95),
+        "mean_kpa": mean,
+        "std_kpa": float(samples.std(ddof=0)),
+        "deviation_threshold_kpa": float(epsilon_kpa),
+        "outside_threshold_count": outside,
+        "outside_threshold_fraction": outside / samples.size,
+    }
 
 
 def monte_carlo_stress_bounds(
@@ -21,10 +42,9 @@ def monte_carlo_stress_bounds(
     nu: float = 0.45,
 ) -> dict:
     """
-    Perturb tissue parameters (E, ν) and centroid with Gaussian noise,
-    re-solve a lightweight 1D analytic approximation, collect distribution.
-
-    Returns Chebyshev-bounded confidence interval and uncertainty metrics.
+    Perturb E, nu and radius using fixed demonstration assumptions.
+    The centroid is held fixed; noise_sigma is a legacy unused argument.
+    Return descriptive sample statistics; legacy heuristic keys remain for compatibility.
     """
     rng = np.random.default_rng(42)
 
@@ -67,20 +87,21 @@ def monte_carlo_stress_bounds(
     p5      = float(np.percentile(stresses, 5))
     p95     = float(np.percentile(stresses, 95))
 
-    # Chebyshev bound: P(|X - μ| ≥ ε) ≤ σ²/ε²
-    # For ε = 1 kPa deviation, what's the worst-case probability of error?
+    # Chebyshev expression for the empirical sample distribution only.
+    # This is not a bound on prediction error or clinical risk.
     epsilon = max(0.5, mu_s * 0.3)
     chebyshev_bound = min(1.0, sigma_s**2 / (epsilon**2))
 
-    # Confidence score: 1 - chebyshev_bound, scaled to 0-100
+    # Legacy demo heuristic (not statistical or clinical confidence).
     confidence = round((1.0 - chebyshev_bound) * 100, 1)
     confidence = max(10.0, min(99.0, confidence))
 
-    # Hallucination risk: driven by coefficient of variation
+    # Legacy demo heuristic, not a probability of hallucination.
     cv = sigma_s / (mu_s + 1e-9)
     hallucination_risk = round(min(0.95, cv * 2.0) * 100, 1)
 
     return {
+        "sample_summary": summarize_demo_samples(stresses, epsilon),
         "mu_kpa":             round(mu_s, 3),
         "sigma_kpa":          round(sigma_s, 3),
         "ci_95_low":          round(p5, 3),
@@ -101,7 +122,7 @@ def recovery_curve(
     n_points: int = 12,
 ) -> list:
     """
-    Generate a 12-month recovery trajectory using:
+    Generate an illustrative synthetic 12-month curve, not a patient prognosis, using:
     - Exponential stress decay (tissue remodeling)
     - Sigmoid neuroplasticity recovery (age-dependent)
     - Gaussian noise for biological variability
